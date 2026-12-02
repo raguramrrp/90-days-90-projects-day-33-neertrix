@@ -194,10 +194,6 @@ Suites executed:
 - Citizen self-service complaint portal with OTP verification and live ward status feed.
 - Labelled field-leak validation dataset to benchmark supervised anomaly models.
 
-## 17. Learning Outcomes & Technical Skills
-
-**Skills & Keywords**: FastAPI, React, TypeScript, Tailwind CSS, SQLAlchemy 2, Alembic, PostgreSQL/PostGIS, Leaflet GIS, Plotly, Scikit-learn, Pandas, NumPy, MQTT, Modbus TCP/RTU, RBAC, Safety-Critical State Machines, Pytest, Vitest, Docker Compose.
-
-## 18. License
+## 17. License
 
 Licensed under the [MIT License](LICENSE).
