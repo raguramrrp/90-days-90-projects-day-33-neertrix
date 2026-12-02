@@ -1,0 +1,61 @@
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    container_name: neertrix-postgres
+    environment:
+      POSTGRES_DB: neertrix
+      POSTGRES_USER: neertrix
+      POSTGRES_PASSWORD: neertrix_change_me
+    ports:
+      - "5432:5432"
+    volumes:
+      - neertrix_pgdata:/var/lib/postgresql/data
+      - ./infrastructure/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U neertrix -d neertrix"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: neertrix-mosquitto
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+    volumes:
+      - ./infrastructure/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - neertrix_mosquitto_data:/mosquitto/data
+
+  backend:
+    build:
+      context: .
+      dockerfile: infrastructure/Dockerfile.backend
+    container_name: neertrix-backend
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://neertrix:neertrix_change_me@postgres:5432/neertrix
+      MQTT_BROKER_HOST: mosquitto
+      MQTT_BROKER_PORT: "1883"
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mosquitto:
+        condition: service_started
+
+  frontend:
+    build:
+      context: .
+      dockerfile: infrastructure/Dockerfile.frontend
+    container_name: neertrix-frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+
+volumes:
+  neertrix_pgdata:
+  neertrix_mosquitto_data:

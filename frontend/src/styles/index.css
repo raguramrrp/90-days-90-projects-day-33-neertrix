@@ -1,0 +1,40 @@
+@import 'leaflet/dist/leaflet.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: #f3f6fa;
+    color: #0f2942;
+  }
+}
+
+@layer components {
+  .neer-card {
+    @apply bg-white border border-[#DCE4EE] rounded-lg shadow-[0_1px_2px_rgba(15,41,66,0.04)];
+  }
+
+  .neer-btn-primary {
+    @apply inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-md text-sm font-medium bg-[#1E4D7B] text-white hover:bg-[#173D63] disabled:opacity-50 disabled:cursor-not-allowed transition-colors;
+  }
+
+  .neer-btn-secondary {
+    @apply inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-md text-sm font-medium bg-white text-[#0F2942] border border-[#DCE4EE] hover:bg-[#F3F6FA] disabled:opacity-50 disabled:cursor-not-allowed transition-colors;
+  }
+
+  .neer-btn-danger {
+    @apply inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-md text-sm font-medium bg-[#DC2626] text-white hover:bg-[#B91C1C] disabled:opacity-50 disabled:cursor-not-allowed transition-colors;
+  }
+
+  .neer-input {
+    @apply w-full px-3 py-1.5 text-sm bg-white border border-[#DCE4EE] rounded-md text-[#0F2942] focus:outline-none focus:ring-2 focus:ring-[#1E4D7B]/25 focus:border-[#1E4D7B];
+  }
+}
+
+.leaflet-container {
+  font-family: 'Inter', sans-serif;
+  z-index: 1;
+}
